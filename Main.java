@@ -1,26 +1,16 @@
-import Patos.Pato;
 import Patos.TipoPatos.*;
 
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("=== Pato Mallard ===");
-        Pato mallard = new PatoMallard();
-        mallard.dibujar();
-        mallard.emprenderVuelo();
-        mallard.hacerQuack();
-        mallard.nadar();
-
-        System.out.println("\n=== Pato de Hule ===");
-        Pato hule = new PatoDeHule();
-        hule.dibujar();
-        hule.emprenderVuelo();
-        hule.hacerQuack();
-
-        System.out.println("\n=== Pato de Casa ===");
-        Pato casa = new PatoDeCasa();
-        casa.dibujar();
-        casa.emprenderVuelo();
-        casa.hacerQuack();
+        System.out.println("-------------PATO MALLARD----------------");
+        PatoMallard patoMallard = new PatoMallard();
+        System.out.println("--------------PATO MANDARIN--------------");
+        PatoMandarin patoMandarin = new PatoMandarin();
+        System.out.println("--------------PATO DE CASA---------------");
+        PatoDeCasa patoDeCasa = new PatoDeCasa();
+        System.out.println("--------------PATO DE HULE---------------");
+        PatoDeHule patoDeHule = new PatoDeHule();
+        System.out.println("------------------------------------------");
     }
 }

@@ -1,49 +1,53 @@
 package Patos;
 
-import Comportamientos.Graznido.ComportamientoDeGraznido;
 import Comportamientos.Vuelo.ComportamientoDeVuelo;
+import Comportamientos.Vuelo.VolarConAlas;
+import Comportamientos.Vuelo.SinVuelo;
+import Comportamientos.Graznido.ComportamientoDeGraznido;
+import Comportamientos.Graznido.Quack;
+import Comportamientos.Graznido.Mudo;
+import Comportamientos.Graznido.Chillido;
 import java.util.HashMap;
+import java.util.Map;
+
 
 public abstract class Pato {
 
     // Atributos
-    private ComportamientoDeVuelo comportamientoDeVuelo;
-    private ComportamientoDeGraznido comportamientoDeGraznido;
+    protected ComportamientoDeVuelo tipoVuelo;
+    protected ComportamientoDeGraznido tipoGraznido;
 
     //Diccionarios para almacenar los comportamientos disponibles
-    protected HashMap<String, ComportamientoDeVuelo> tipoVuelo;
-    protected HashMap<String, ComportamientoDeGraznido> tipoGraznido;
+    Map<String, ComportamientoDeVuelo> ComportamientoDeVuelo = new HashMap<>();
+    Map<String, ComportamientoDeGraznido> ComportamientoDeGraznido = new HashMap<>();
+
 
     // Constructor
     public Pato() {
-        tipoVuelo = new HashMap<>();
-        tipoGraznido = new HashMap<>();
+        // Se registran TODOS los comportamientos posibles aquí
+        ComportamientoDeVuelo.put("volarConAlas", new VolarConAlas());
+        ComportamientoDeVuelo.put("sinVuelo", new SinVuelo());
+
+        ComportamientoDeGraznido.put("quack", new Quack());
+        ComportamientoDeGraznido.put("mudo", new Mudo());
+        ComportamientoDeGraznido.put("chillido", new Chillido());
+
     }
 
     protected void establecerComportamientoDeVuelo (String tipo){
-        ComportamientoDeVuelo elegido = tipoVuelo.get(tipo);
-        if (elegido != null) {
-            this.comportamientoDeVuelo = elegido;
-        } else {
-            System.out.println("Comportamiento de vuelo no encontrado: " + tipo);
-        }
+        this.tipoVuelo = ComportamientoDeVuelo.get(tipo);
     }
 
     protected void establecerComportamientoDeGraznido (String tipo){
-        ComportamientoDeGraznido elegido = tipoGraznido.get(tipo);
-        if (elegido != null) {
-            this.comportamientoDeGraznido = elegido;
-        } else {
-            System.out.println("Comportamiento de graznido no encontrado: " + tipo);
-        }
+        this.tipoGraznido = ComportamientoDeGraznido.get(tipo);
     }
 
     public void emprenderVuelo(){
-        comportamientoDeVuelo.volar();
+        tipoVuelo.volar();
     }
 
     public void hacerQuack(){
-        comportamientoDeGraznido.quack();
+        this.tipoGraznido.quack();
     }
 
     public void nadar(){

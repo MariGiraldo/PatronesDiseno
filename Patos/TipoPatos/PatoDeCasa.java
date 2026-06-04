@@ -1,20 +1,18 @@
 package Patos.TipoPatos;
 
-import Comportamientos.Vuelo.SinVuelo;
 import Patos.Pato;
-import Comportamientos.Graznido.Mudo;
 
 public class PatoDeCasa extends Pato {
     
     public PatoDeCasa(){
-        super();
-        
-        tipoVuelo.put("sinVuelo", new SinVuelo());
-        tipoGraznido.put("mudo", new Mudo());
 
+        dibujar();
         establecerComportamientoDeVuelo("sinVuelo");
         establecerComportamientoDeGraznido("mudo");
-
+        hacerQuack();
+        emprenderVuelo();
+        nadar();
+        
     }
 
     @Override
