@@ -11,6 +11,9 @@ public class Main {
         PatoDeCasa patoDeCasa = new PatoDeCasa();
         System.out.println("--------------PATO DE HULE---------------");
         PatoDeHule patoDeHule = new PatoDeHule();
+        System.out.println("---------PATO VENDEDORA DE ROSAS----------");
+        PatoVendedoraDeRosas patoVendedoraDeRosas = new PatoVendedoraDeRosas();
         System.out.println("------------------------------------------");
+
     }
 }
