@@ -1,4 +1,5 @@
-import Patos.*;
+import Patos.Pato;
+import Patos.TipoPatos.*;
 
 public class Main {
     public static void main(String[] args) {

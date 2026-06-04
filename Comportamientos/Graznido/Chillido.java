@@ -1,6 +1,6 @@
-package Comportamientos;
+package Comportamientos.Graznido;
 
-public class Chillido implements ComportamientoGraznido{
+public class Chillido implements ComportamientoDeGraznido{
     @Override
     public void quack() {
         System.out.println("Chillido: Quack! Quack!");

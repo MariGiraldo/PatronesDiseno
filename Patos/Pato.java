@@ -1,51 +1,55 @@
 package Patos;
 
-import java.util.ArrayList;
-import java.util.List;
-import Comportamientos.ComportamientoGraznido;
-import Comportamientos.ComportamientoVuelo;
+import Comportamientos.Graznido.ComportamientoDeGraznido;
+import Comportamientos.Vuelo.ComportamientoDeVuelo;
+import java.util.HashMap;
 
 public abstract class Pato {
 
-    //Listas de comportamientos
-    protected List<ComportamientoVuelo> comportamientosVuelo;
-    protected List<ComportamientoGraznido> comportamientosGraznido;
+    // Atributos
+    private ComportamientoDeVuelo comportamientoDeVuelo;
+    private ComportamientoDeGraznido comportamientoDeGraznido;
 
-    private ComportamientoVuelo vuelo;
-    private ComportamientoGraznido graznido;
+    //Diccionarios para almacenar los comportamientos disponibles
+    protected HashMap<String, ComportamientoDeVuelo> tipoVuelo;
+    protected HashMap<String, ComportamientoDeGraznido> tipoGraznido;
 
+    // Constructor
     public Pato() {
-        comportamientosVuelo = new ArrayList<>();
-        comportamientosGraznido = new ArrayList<>();
-    }
-     // Método para que las subclases configuren sus listas
-    protected abstract void inicializarComportamientos();
-    
-    public void emprenderVuelo() {
-    vuelo.volar();
+        tipoVuelo = new HashMap<>();
+        tipoGraznido = new HashMap<>();
     }
 
-    public void hacerQuack() {
-        graznido.quack();
-    }
-
-    //Establecer cual comportamiento esta activo
-    public void establecerComportamientoVuelo(int indice){
-        if (indice >= 0 && indice < comportamientosVuelo.size()) {
-            this.vuelo = comportamientosVuelo.get(indice);
-        } 
-    }
-
-    //Establecer cual comportamiento de graznido esta activo
-    public void establecerComportamientoGraznido(int indice){
-        if (indice >= 0 && indice < comportamientosGraznido.size()) {
-            this.graznido = comportamientosGraznido.get(indice);
+    protected void establecerComportamientoDeVuelo (String tipo){
+        ComportamientoDeVuelo elegido = tipoVuelo.get(tipo);
+        if (elegido != null) {
+            this.comportamientoDeVuelo = elegido;
+        } else {
+            System.out.println("Comportamiento de vuelo no encontrado: " + tipo);
         }
     }
 
-    public void nadar (){
-        System.out.println("El pato está nadando.");
+    protected void establecerComportamientoDeGraznido (String tipo){
+        ComportamientoDeGraznido elegido = tipoGraznido.get(tipo);
+        if (elegido != null) {
+            this.comportamientoDeGraznido = elegido;
+        } else {
+            System.out.println("Comportamiento de graznido no encontrado: " + tipo);
+        }
     }
 
+    public void emprenderVuelo(){
+        comportamientoDeVuelo.volar();
+    }
+
+    public void hacerQuack(){
+        comportamientoDeGraznido.quack();
+    }
+
+    public void nadar(){
+        System.out.println("Estoy nadando");
+     }
+    
     public abstract void dibujar();
+   
 }
