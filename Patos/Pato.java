@@ -3,10 +3,14 @@ package Patos;
 import Comportamientos.Vuelo.ComportamientoDeVuelo;
 import Comportamientos.Vuelo.VolarConAlas;
 import Comportamientos.Vuelo.SinVuelo;
+import Comportamientos.Vuelo.VueloConQuesitos;
+
 import Comportamientos.Graznido.ComportamientoDeGraznido;
 import Comportamientos.Graznido.Quack;
 import Comportamientos.Graznido.Mudo;
 import Comportamientos.Graznido.Chillido;
+import Comportamientos.Graznido.FuckYouMen;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,10 +31,12 @@ public abstract class Pato {
         // Se registran TODOS los comportamientos posibles aquí
         ComportamientoDeVuelo.put("volarConAlas", new VolarConAlas());
         ComportamientoDeVuelo.put("sinVuelo", new SinVuelo());
+        ComportamientoDeVuelo.put("vueloConQuesitos", new VueloConQuesitos());
 
         ComportamientoDeGraznido.put("quack", new Quack());
         ComportamientoDeGraznido.put("mudo", new Mudo());
         ComportamientoDeGraznido.put("chillido", new Chillido());
+        ComportamientoDeGraznido.put("FuckYouMen", new FuckYouMen());
 
     }
 
